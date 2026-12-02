@@ -1,3 +1,5 @@
+> **REANUDAR AQUÍ (02-12-2026):** rama `ux/u0-u1`. Estado, pruebas y pendientes en [quality/U0_UX_AUDIT.md](../quality/U0_UX_AUDIT.md). Primero: §6.0 calendario visual superior (petición del usuario); después capturas «después», instrumentadas y U0 del resto de módulos.
+
 # ENCARGO NUEVO · 2026-12-02: UX inspirada en Fitia, sin duplicar N1–N3
 
 **Lee primero** [18_FITIA_INSPIRED_UX_PLAN.md](18_FITIA_INSPIRED_UX_PLAN.md) y [UX_NEXT_PROMPT.md](UX_NEXT_PROMPT.md). Recursos nuevos: [design/ux-next/README.md](../design/ux-next/README.md). La implementación más reciente revisada está en `fase/f1` (N1.1); preservar R0 y modificaciones locales. La instrucción anterior sobre N1–N3 que aparece debajo es un **antecedente histórico**, no una orden vigente. Trabajar desde diagnóstico U0 y mejoras U1 basadas en evidencia, sin push de código sin aprobación.

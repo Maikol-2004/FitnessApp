@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.maikol.fitnessapp.R
@@ -31,7 +32,10 @@ import com.maikol.fitnessapp.core.database.FoodSource
 import com.maikol.fitnessapp.core.designsystem.component.PrimaryButton
 import com.maikol.fitnessapp.core.designsystem.theme.FitnessThemeExtras
 import com.maikol.fitnessapp.core.tracking.formatInput
+import com.maikol.fitnessapp.feature.nutrition.data.quantityStep
 import com.maikol.fitnessapp.feature.nutrition.data.servingDisplayName
+import com.maikol.fitnessapp.feature.nutrition.data.steppedQuantity
+import com.maikol.fitnessapp.feature.training.ui.GlassIconButton
 import com.maikol.fitnessapp.feature.nutrition.data.MealGroup
 import com.maikol.fitnessapp.feature.nutrition.data.Nutrient
 import com.maikol.fitnessapp.feature.nutrition.data.NutrientSum
@@ -102,14 +106,14 @@ fun PortionRoute(
         },
         bottomBar = {
             InlineMessage(visible = state.failed, text = stringResource(R.string.record_save_error))
+            // U1: el botón nombra la comida de destino («Añadir a Desayuno»), que es lo que se va a guardar.
+            val destination = state.group.takeIf { it != MealGroup.UNSPECIFIED }?.let { stringResource(it.label()) }
             PrimaryButton(
-                text = stringResource(
-                    when (state.mode) {
-                        PortionMode.NEW -> R.string.n_add_to_diary
-                        PortionMode.EDIT_ITEM -> R.string.n_save_changes
-                        PortionMode.INGREDIENT -> R.string.n_add_to_recipe
-                    },
-                ),
+                text = when (state.mode) {
+                    PortionMode.NEW -> destination?.let { stringResource(R.string.n_add_to, it) } ?: stringResource(R.string.n_add_to_diary)
+                    PortionMode.EDIT_ITEM -> stringResource(R.string.n_save_changes)
+                    PortionMode.INGREDIENT -> stringResource(R.string.n_add_to_recipe)
+                },
                 onClick = viewModel::save,
                 busy = state.saving,
                 enabled = state.forQuantity != null && !state.needsBasis,
@@ -152,6 +156,10 @@ private fun BasisReview(onConfirm: (QtyUnit) -> Unit) {
 @Composable
 private fun QuantitySection(state: PortionUiState, src: Portionable, vm: PortionViewModel) {
     val units = src.basis.units()
+    val q = (com.maikol.fitnessapp.feature.training.data.parseDecimal(state.quantityText) as? com.maikol.fitnessapp.feature.training.data.Parsed.Value)?.value
+    val stepText = quantityText(quantityStep(state.unit), state.unit)
+    val less = steppedQuantity(q, state.unit, up = false)
+    val more = steppedQuantity(q, state.unit, up = true)
     GlassNumberField(
         state.quantityText,
         vm::onQuantity,
@@ -159,11 +167,15 @@ private fun QuantitySection(state: PortionUiState, src: Portionable, vm: Portion
         suffix = unitLabel(state.unit),
         error = stringResource(R.string.n_quantity_error).takeIf { state.quantityError },
         imeAction = ImeAction.Done,
+        trailing = {
+            // U1: ajustar la cantidad sin teclado; el valor calculado de abajo se actualiza antes de guardar.
+            GlassIconButton(R.drawable.ic_remove, stringResource(R.string.n_qty_less, stepText), { less?.let { vm.onQuantity(formatInput(it)) } }, enabled = less != null, size = 56.dp)
+            GlassIconButton(R.drawable.ic_add, stringResource(R.string.n_qty_more, stepText), { more?.let { vm.onQuantity(formatInput(it)) } }, enabled = more != null, size = 56.dp)
+        },
     )
     if (units.size > 1) {
         GlassChoices(units, state.unit, { u -> unitChoiceLabel(u, src) }, vm::onUnit)
     }
-    val q = (com.maikol.fitnessapp.feature.training.data.parseDecimal(state.quantityText) as? com.maikol.fitnessapp.feature.training.data.Parsed.Value)?.value
     if (q != null && !state.quantityError) {
         src.basis.equivalence(q, state.unit)?.let { (v, u) ->
             Text(stringResource(R.string.n_equivalence, quantityText(q, state.unit), quantityText(v, u)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

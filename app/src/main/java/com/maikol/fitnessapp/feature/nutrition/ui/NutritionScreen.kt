@@ -336,7 +336,7 @@ private fun GroupSection(group: MealGroup, entries: List<DiaryEntry>, nav: Nutri
                     Text(stringResource(R.string.n_partial), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            GlassIconButton(R.drawable.ic_add, stringResource(R.string.n_add_to, name), onAdd, size = 44.dp)
+            // U1: «+» siempre en el borde derecho, en la misma posición haya o no alimentos; plegar va a su izquierda.
             if (entries.isNotEmpty()) {
                 IconButton(
                     onClick = { expanded = !expanded },
@@ -349,6 +349,7 @@ private fun GroupSection(group: MealGroup, entries: List<DiaryEntry>, nav: Nutri
                     )
                 }
             }
+            GlassIconButton(R.drawable.ic_add, stringResource(R.string.n_add_to, name), onAdd, size = 44.dp)
         }
         if (entries.isEmpty()) {
             Text(stringResource(R.string.n_no_records), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 36.dp))

@@ -122,6 +122,8 @@
     <string name="n_destination">Destino</string>
     <string name="n_edit_date_note">Fecha: %1$s. Para otro día, usa Copiar.</string>
     <string name="n_add_to_diary">Añadir al diario</string>
+    <string name="n_qty_less">Quitar %1$s</string>
+    <string name="n_qty_more">Sumar %1$s</string>
     <string name="n_save_changes">Guardar cambios</string>
     <string name="n_add_to_recipe">Añadir a la receta</string>
     <string name="n_make_favorite">Marcar como favorito</string>

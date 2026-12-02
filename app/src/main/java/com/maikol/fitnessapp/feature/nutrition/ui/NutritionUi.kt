@@ -317,6 +317,8 @@ fun GlassNumberField(
     integer: Boolean = false,
     /** Cifras máximas: 9 para cantidades; 14 para códigos de barras (GTIN). */
     maxLength: Int = 9,
+    /** Controles junto a la caja (U1: −/+ de cantidad), alineados con ella y no con la etiqueta. */
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
     var field by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
@@ -330,43 +332,46 @@ fun GlassNumberField(
     Column(modifier) {
         Text(label, style = MaterialTheme.typography.bodyMedium, color = if (error != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(4.dp))
-        BasicTextField(
-            value = shown,
-            onValueChange = { new ->
-                val text = new.text.filter { it.isDigit() || (!integer && (it == ',' || it == '.')) }.take(maxLength)
-                field = if (text == new.text) new else TextFieldValue(text, TextRange(text.length))
-                if (text != value) onValueChange(text)
-            },
-            singleLine = true,
-            textStyle = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.onSurface),
-            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-            keyboardOptions = KeyboardOptions(keyboardType = if (integer) KeyboardType.Number else KeyboardType.Decimal, imeAction = imeAction),
-            modifier = Modifier
-                .fillMaxWidth()
-                .onFocusChanged { focused = it.isFocused }
-                .semantics {
-                    contentDescription = if (suffix != null) "$label, $suffix" else label
-                    if (error != null) error(error)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            BasicTextField(
+                value = shown,
+                onValueChange = { new ->
+                    val text = new.text.filter { it.isDigit() || (!integer && (it == ',' || it == '.')) }.take(maxLength)
+                    field = if (text == new.text) new else TextFieldValue(text, TextRange(text.length))
+                    if (text != value) onValueChange(text)
                 },
-            decorationBox = { inner ->
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .editorGlass(outline = when {
-                            error != null -> MaterialTheme.colorScheme.error
-                            focused -> MaterialTheme.colorScheme.primary
-                            else -> null
-                        })
-                        .heightIn(min = 56.dp)
-                        .padding(horizontal = Spacing.l),
-                ) {
-                    Box(Modifier.weight(1f)) { inner() }
-                    if (suffix != null) {
-                        Text(suffix, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                singleLine = true,
+                textStyle = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                keyboardOptions = KeyboardOptions(keyboardType = if (integer) KeyboardType.Number else KeyboardType.Decimal, imeAction = imeAction),
+                modifier = Modifier
+                    .weight(1f)
+                    .onFocusChanged { focused = it.isFocused }
+                    .semantics {
+                        contentDescription = if (suffix != null) "$label, $suffix" else label
+                        if (error != null) error(error)
+                    },
+                decorationBox = { inner ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .editorGlass(outline = when {
+                                error != null -> MaterialTheme.colorScheme.error
+                                focused -> MaterialTheme.colorScheme.primary
+                                else -> null
+                            })
+                            .heightIn(min = 56.dp)
+                            .padding(horizontal = Spacing.l),
+                    ) {
+                        Box(Modifier.weight(1f)) { inner() }
+                        if (suffix != null) {
+                            Text(suffix, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
-                }
-            },
-        )
+                },
+            )
+            trailing?.invoke()
+        }
         if (error != null) {
             Text(error, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(start = Spacing.s, top = 2.dp))
         }

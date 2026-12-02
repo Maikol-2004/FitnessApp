@@ -190,8 +190,9 @@ private fun LocalResults(state: SearchUiState, target: PickTarget, onFood: (Stri
         Text(
             stringResource(
                 when {
-                    !state.hasAnyLocal -> if (target == PickTarget.INGREDIENT) R.string.n_local_none_ingredient else R.string.n_local_none
+                    // U1: con texto escrito basta una línea; la explicación larga empujaba los resultados en línea hacia abajo.
                     state.query.isNotBlank() -> R.string.n_local_no_match
+                    !state.hasAnyLocal -> if (target == PickTarget.INGREDIENT) R.string.n_local_none_ingredient else R.string.n_local_none
                     state.filter == LocalFilter.RECENT -> R.string.n_recent_empty
                     state.filter == LocalFilter.FAVORITES -> R.string.n_favorites_empty
                     else -> R.string.n_mine_empty
@@ -208,12 +209,13 @@ private fun LocalResults(state: SearchUiState, target: PickTarget, onFood: (Stri
             when (row) {
                 is SearchRow.Food -> {
                     val f = row.food
-                    val prep = stringResource(Preparation.of(f.preparation).label())
+                    val prep = Preparation.of(f.preparation).takeIf { it != Preparation.UNKNOWN }?.let { stringResource(it.label()) }
+                    // U1: energía guardada de su base real («103 kcal · por 100 g»); sin dato, se dice, nunca 0.
                     ResultRow(
                         title = listOfNotNull(f.name, f.brand).joinToString(" · "),
-                        detail = prep,
-                        right1 = basisLabel(f.basisAmount, QtyUnit.of(f.basisUnit) ?: QtyUnit.G),
-                        right2 = sourceLabel(f.source),
+                        detail = listOfNotNull(prep, sourceLabel(f.source)).joinToString(" · "),
+                        right1 = f.kcal?.let(::kcalText) ?: stringResource(R.string.n_kcal_unknown_short),
+                        right2 = basisLabel(f.basisAmount, QtyUnit.of(f.basisUnit) ?: QtyUnit.G),
                         favorite = f.favorite,
                         onClick = { onFood(f.id) },
                     )
@@ -235,7 +237,7 @@ private fun LocalResults(state: SearchUiState, target: PickTarget, onFood: (Stri
 }
 
 @Composable
-private fun ResultRow(title: String, detail: String, right1: String, right2: String, favorite: Boolean, onClick: () -> Unit, busy: Boolean = false) {
+private fun ResultRow(title: String, detail: String, right1: String, right2: String?, favorite: Boolean, onClick: () -> Unit, busy: Boolean = false) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -258,7 +260,7 @@ private fun ResultRow(title: String, detail: String, right1: String, right2: Str
         Spacer(Modifier.width(Spacing.s))
         Column(horizontalAlignment = Alignment.End, modifier = Modifier.width(120.dp)) {
             Text(right1, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
-            Text(right2, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+            if (right2 != null) Text(right2, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
         }
         if (busy) {
             CircularProgressIndicator(Modifier.padding(start = Spacing.s).size(20.dp), strokeWidth = 2.dp)
@@ -301,8 +303,9 @@ private fun RemoteSection(state: SearchUiState, onOpen: (RemoteHit) -> Unit, onC
                     ResultRow(
                         title = listOfNotNull(hit.name, hit.brand).joinToString(" · "),
                         detail = listOfNotNull(hit.quantity, stringResource(R.string.n_code_value, hit.code)).joinToString(" · "),
-                        right1 = stringResource(R.string.n_source_off),
-                        right2 = stringResource(R.string.n_values_on_open),
+                        // La sección ya se titula «Open Food Facts»; la fila solo avisa de que los valores llegan al abrir.
+                        right1 = stringResource(R.string.n_values_on_open),
+                        right2 = null,
                         favorite = false,
                         busy = state.opening == hit.code,
                         onClick = { onOpen(hit) },

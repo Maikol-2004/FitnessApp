@@ -170,6 +170,22 @@ const val KJ_PER_KCAL = 4.184
 fun validQuantity(q: Double, unit: QtyUnit): Boolean =
     q.isFinite() && q > 0 && q <= (if (unit == QtyUnit.SERVING) MAX_QUANTITY_SERVINGS else MAX_QUANTITY_MASS)
 
+/** Paso de los botones −/+ de cantidad: 1 ración o 10 g/ml. */
+fun quantityStep(unit: QtyUnit): Double = if (unit == QtyUnit.SERVING) 1.0 else 10.0
+
+/**
+ * U1: cantidad tras pulsar −/+. Se ajusta al múltiplo del paso más cercano en esa dirección (125 g → 130 / 120).
+ * Sin cantidad válida, «+» propone un paso. Nunca baja a 0 ni supera el límite técnico: en ese caso devuelve null
+ * (el botón no hace nada) y la cantidad escrita se conserva.
+ */
+fun steppedQuantity(current: Double?, unit: QtyUnit, up: Boolean): Double? {
+    val step = quantityStep(unit)
+    val base = current?.takeIf { it.isFinite() && it > 0 } ?: return if (up) step else null
+    val units = base / step
+    val next = if (up) (Math.floor(units + 1e-9) + 1) * step else (Math.ceil(units - 1e-9) - 1) * step
+    return next.takeIf { validQuantity(it, unit) }
+}
+
 fun kjToKcal(kj: Double): Double = kj / KJ_PER_KCAL
 
 // ---- Recetas ----
