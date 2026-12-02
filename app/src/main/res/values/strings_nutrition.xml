@@ -73,6 +73,7 @@
     <string name="n_local_none">Aún no tienes alimentos guardados. Crea uno desde su etiqueta, busca en línea o usa el registro rápido.</string>
     <string name="n_local_none_ingredient">Aún no tienes alimentos guardados. Crea uno o búscalo en línea.</string>
     <string name="n_local_no_match">Nada guardado coincide. Prueba «Buscar en línea».</string>
+    <string name="n_local_no_match_searched">Nada guardado coincide.</string>
     <string name="n_recent_empty">Lo que registres aparecerá aquí.</string>
     <string name="n_favorites_empty">Marca alimentos con la estrella para verlos aquí.</string>
     <string name="n_mine_empty">Los alimentos que crees aparecerán aquí.</string>

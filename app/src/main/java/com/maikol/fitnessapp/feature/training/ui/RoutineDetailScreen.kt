@@ -36,6 +36,7 @@ import com.maikol.fitnessapp.core.designsystem.theme.FitnessTheme
 import com.maikol.fitnessapp.core.designsystem.theme.FitnessThemeExtras
 import com.maikol.fitnessapp.core.designsystem.theme.Spacing
 import com.maikol.fitnessapp.core.preferences.UnitSystem
+import com.maikol.fitnessapp.feature.training.data.formatClock
 import com.maikol.fitnessapp.feature.training.data.PlannedSet
 import com.maikol.fitnessapp.feature.training.data.Routine
 import com.maikol.fitnessapp.feature.training.data.RoutineExercise
@@ -213,7 +214,7 @@ private fun restLabel(sets: List<PlannedSet>): String? {
     if (rests.isEmpty()) return null
     val min = rests.min()
     val max = rests.max()
-    return if (min == max) "$min s" else "$min–$max s"
+    return if (min == max) formatClock(min * 1_000L) else "${formatClock(min * 1_000L)}–${formatClock(max * 1_000L)}"
 }
 
 @Preview(name = "Detalle DEMO", showBackground = true, backgroundColor = 0xFF121416, widthDp = 393, heightDp = 1000)

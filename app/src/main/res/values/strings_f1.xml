@@ -34,7 +34,7 @@
     <string name="goal_water">Agua</string>
     <string name="goal_kcal">Energía</string>
     <string name="goal_protein">Proteínas</string>
-    <string name="goal_carbs">Hidratos</string>
+    <string name="goal_carbs">Carbohidratos</string>
     <string name="goal_fat">Grasas</string>
     <string name="goal_range">Entre %1$d y %2$d.</string>
     <string name="goal_configure">Configurar meta</string>
@@ -109,7 +109,7 @@
     <string name="sleep_form_new">Registrar noche</string>
     <string name="sleep_form_edit">Editar noche</string>
     <string name="sleep_form_note">La noche cuenta en el día en que te despiertas.</string>
-    <string name="sleep_start">Inicio</string>
+    <string name="sleep_start">Acostarse</string>
     <string name="sleep_end">Despertar</string>
     <string name="sleep_quality">Cómo has descansado (opcional)</string>
     <string name="sleep_note">Nota (opcional)</string>

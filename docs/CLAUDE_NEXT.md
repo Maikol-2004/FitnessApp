@@ -1,4 +1,4 @@
-> **REANUDAR AQUÍ (02-12-2026):** rama `ux/u0-u1`. Estado, pruebas y pendientes en [quality/U0_UX_AUDIT.md](../quality/U0_UX_AUDIT.md). §6.0 calendario visual hecho (pendiente revisión del usuario); siguiente: capturas «después», instrumentadas y U0 del resto de módulos.
+> **REANUDAR AQUÍ (02-12-2026):** rama `ux/u0-u1`. Estado, pruebas y pendientes en [quality/U0_UX_AUDIT.md](../quality/U0_UX_AUDIT.md). U0/U1 cerrada (§7–§10: pruebas, recorrido, correcciones y propuestas P1–P5); siguiente: U2 si se aprueba.
 
 # ENCARGO NUEVO · 2026-12-02: UX inspirada en Fitia, sin duplicar N1–N3
 

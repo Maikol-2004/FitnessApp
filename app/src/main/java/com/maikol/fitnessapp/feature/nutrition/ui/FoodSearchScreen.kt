@@ -191,6 +191,7 @@ private fun LocalResults(state: SearchUiState, target: PickTarget, onFood: (Stri
             stringResource(
                 when {
                     // U1: con texto escrito basta una línea; la explicación larga empujaba los resultados en línea hacia abajo.
+                    state.query.isNotBlank() && state.remote !is RemoteState.Idle -> R.string.n_local_no_match_searched
                     state.query.isNotBlank() -> R.string.n_local_no_match
                     !state.hasAnyLocal -> if (target == PickTarget.INGREDIENT) R.string.n_local_none_ingredient else R.string.n_local_none
                     state.filter == LocalFilter.RECENT -> R.string.n_recent_empty
