@@ -162,35 +162,10 @@ fun ModuleScreen(
     }
 }
 
-/** Cambio de día: anterior, etiqueta y siguiente (no se pasa de hoy). «Hoy» vuelve al día actual. */
+/** Cambio de día: tira visual de calendario ([DayStrip]); hoy a la derecha, sin días futuros. */
 @Composable
 fun DaySelector(date: LocalDate, today: LocalDate, onChange: (LocalDate) -> Unit, modifier: Modifier = Modifier) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = MinTouchTarget),
-    ) {
-        IconButton(onClick = { onChange(date.minusDays(1)) }) {
-            Icon(painterResource(R.drawable.ic_chevron_left), contentDescription = stringResource(R.string.day_previous))
-        }
-        Text(
-            dayLabel(date, today),
-            style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .weight(1f)
-                .semantics { liveRegion = LiveRegionMode.Polite },
-        )
-        if (date != today) {
-            TextButton(onClick = { onChange(today) }, modifier = Modifier.heightIn(min = MinTouchTarget)) {
-                Text(stringResource(R.string.day_today), style = MaterialTheme.typography.labelLarge)
-            }
-        }
-        IconButton(onClick = { onChange(date.plusDays(1)) }, enabled = date < today) {
-            Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = stringResource(R.string.day_next))
-        }
-    }
+    DayStrip(date, today, onChange, modifier)
 }
 
 enum class FieldKind { TEXT, INTEGER, DECIMAL }

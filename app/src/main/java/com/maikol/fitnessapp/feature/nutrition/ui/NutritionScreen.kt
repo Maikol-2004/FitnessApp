@@ -64,6 +64,7 @@ import com.maikol.fitnessapp.feature.nutrition.data.MealGroup
 import com.maikol.fitnessapp.feature.nutrition.data.Nutrient
 import com.maikol.fitnessapp.feature.nutrition.data.goalDifference
 import com.maikol.fitnessapp.feature.tracking.DatePickerSheet
+import com.maikol.fitnessapp.feature.tracking.DayStrip
 import com.maikol.fitnessapp.feature.tracking.DeleteDialog
 import com.maikol.fitnessapp.feature.tracking.dayLabel
 import com.maikol.fitnessapp.feature.tracking.formatDay
@@ -133,7 +134,7 @@ fun NutritionRoute(
             },
         ) {
             if (state.tab != NutritionTab.TRENDS) {
-                DateBar(state.date, state.today, viewModel::selectDate, onPick = { pickDate = true })
+                DayStrip(state.date, state.today, viewModel::selectDate, onOpenCalendar = { pickDate = true })
                 Summary(state, nav.openGoals)
             }
             GlassSegmented(
@@ -216,33 +217,6 @@ private fun RowTarget.candidate(): CopyCandidate = when (this) {
 @Composable
 internal fun itemDetail(item: DiaryItem): String =
     quantityText(item.entity.quantity, item.unit) + " · " + (item.entity.kcal?.let(::kcalText) ?: "— kcal")
-
-/** Selector de fecha de cristal: anterior/siguiente (no pasa de hoy), etiqueta que abre el calendario y «Hoy». */
-@Composable
-internal fun DateBar(date: LocalDate, today: LocalDate, onChange: (LocalDate) -> Unit, onPick: () -> Unit) {
-    val label = dayLabel(date, today)
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().editorGlass(RoundedCornerShape(28.dp))) {
-        IconButton(onClick = { onChange(date.minusDays(1)) }) {
-            Icon(painterResource(R.drawable.ic_chevron_left), stringResource(R.string.day_previous))
-        }
-        Text(
-            label,
-            style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .weight(1f)
-                .heightIn(min = MinTouchTarget)
-                .clickable(role = Role.Button, onClickLabel = stringResource(R.string.n_pick_date)) { onPick() }
-                .padding(vertical = Spacing.m),
-        )
-        if (date != today) {
-            TextAction(stringResource(R.string.day_today), { onChange(today) })
-        }
-        IconButton(onClick = { onChange(date.plusDays(1)) }, enabled = date < today) {
-            Icon(painterResource(R.drawable.ic_chevron_right), stringResource(R.string.day_next))
-        }
-    }
-}
 
 @Composable
 private fun Summary(state: NutritionUiState, openGoals: () -> Unit) {

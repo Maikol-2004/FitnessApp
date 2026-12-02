@@ -5,7 +5,6 @@
     <string name="n_tab_diary">Diario</string>
     <string name="n_tab_recipes">Recetas</string>
     <string name="n_tab_trends">Tendencias</string>
-    <string name="n_pick_date">Elegir fecha</string>
     <string name="n_logged">registradas</string>
     <string name="n_no_records_day">Sin registros este día</string>
     <string name="n_kcal_partial">Parcial: algún registro no indica sus kcal.</string>
