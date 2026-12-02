@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920"><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#1b1d1e"/><stop offset="1" stop-color="#080b0c"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ead8bd"/><stop offset="1" stop-color="#c5a172"/></linearGradient></defs>
+<rect width="1440" height="920" fill="url(#bg)"/><text x="54" y="58" fill="#f5f2ed" font-family="Arial,sans-serif" font-size="32" font-weight="700">FitnessApp · Hidratación y sueño</text><text x="54" y="90" fill="#b9b2a7" font-family="Arial,sans-serif" font-size="17">Exploración visual de interfaz · datos ficticios · implementar con Compose, no con bitmap</text>
+<g font-family="Arial,sans-serif">
+<g transform="translate(52,122)">
+<rect width="410" height="720" rx="38" fill="#080b0c" stroke="#71604c" stroke-width="2"/><text x="28" y="49" fill="#f5f2ed" font-size="30" font-weight="700">Hidratación</text><text x="28" y="79" fill="#a9a69f" font-size="16">Hoy · registro manual</text>
+<rect x="22" y="109" width="366" height="200" rx="18" fill="#252a2e"/><circle cx="116" cy="210" r="67" fill="none" stroke="#6b6560" stroke-width="15"/><circle cx="116" cy="210" r="67" fill="none" stroke="#d8b68a" stroke-width="15" stroke-dasharray="260 421" transform="rotate(-90 116 210)" stroke-linecap="round"/><text x="116" y="208" fill="#f5f2ed" font-size="25" text-anchor="middle" font-weight="700">1.250</text><text x="116" y="233" fill="#aaa59c" font-size="15" text-anchor="middle">ml</text><text x="210" y="170" fill="#e9d5b9" font-size="18">Total de hoy</text><text x="210" y="209" fill="#f5f2ed" font-size="21">Meta opcional</text><text x="210" y="243" fill="#b9b2a7" font-size="14">No confundir con</text><text x="210" y="263" fill="#b9b2a7" font-size="14">recomendación médica</text>
+<text x="28" y="350" fill="#f5f2ed" font-size="22" font-weight="700">Añadir rápidamente</text>
+<g fill="#302b28" stroke="#645747" stroke-width="1"><rect x="22" y="369" width="112" height="62" rx="16"/><rect x="149" y="369" width="112" height="62" rx="16"/><rect x="275" y="369" width="113" height="62" rx="16"/></g>
+<g fill="#f5f2ed" text-anchor="middle" font-size="18"><text x="78" y="408">+150 ml</text><text x="205" y="408">+250 ml</text><text x="330" y="408">+500 ml</text></g>
+<rect x="22" y="449" width="366" height="50" rx="17" fill="url(#gold)"/><text x="205" y="482" fill="#141719" font-weight="700" font-size="19" text-anchor="middle">Mi botella · 600 ml</text>
+<text x="27" y="542" fill="#f5f2ed" font-weight="700" font-size="22">Registro del día</text>
+<rect x="22" y="559" width="366" height="128" rx="18" fill="#252a2e"/>
+<g fill="#f5f2ed" font-size="17"><text x="44" y="592">09:15 · 250 ml</text><text x="44" y="629">12:30 · 500 ml</text><text x="44" y="666">16:05 · 500 ml</text></g>
+<g fill="#d8b68a" font-size="17"><text x="302" y="592">Editar</text><text x="302" y="629">Editar</text><text x="302" y="666">Editar</text></g>
+</g>
+<g transform="translate(516,122)">
+<rect width="410" height="720" rx="38" fill="#080b0c" stroke="#71604c" stroke-width="2"/><text x="28" y="49" fill="#f5f2ed" font-size="30" font-weight="700">Sueño</text><text x="28" y="79" fill="#a9a69f" font-size="16">Tu descanso sin suposiciones</text>
+<rect x="22" y="110" width="366" height="160" rx="19" fill="#252a2e"/><text x="43" y="151" fill="#e9d5b9" font-size="16">Última noche registrada</text><text x="43" y="213" fill="#f5f2ed" font-size="42" font-weight="700">7 h 30 min</text><text x="43" y="243" fill="#b9b2a7" font-size="15">22:45 → 06:15 · Fuente: Manual</text>
+<text x="28" y="315" fill="#f5f2ed" font-weight="700" font-size="22">Registrar descanso</text>
+<rect x="22" y="338" width="366" height="85" rx="17" fill="#252a2e"/><text x="43" y="371" fill="#aaa59c" font-size="16">Inicio</text><text x="43" y="399" fill="#f5f2ed" font-size="24">Ayer · 22:45</text>
+<rect x="22" y="436" width="366" height="85" rx="17" fill="#252a2e"/><text x="43" y="469" fill="#aaa59c" font-size="16">Fin</text><text x="43" y="497" fill="#f5f2ed" font-size="24">Hoy · 06:15</text>
+<rect x="22" y="546" width="366" height="52" rx="17" fill="url(#gold)"/><text x="205" y="579" text-anchor="middle" fill="#141719" font-size="19" font-weight="700">Guardar noche</text>
+<text x="28" y="641" fill="#b9b2a7" font-size="15">Duración real entre instantes; los cambios</text><text x="28" y="665" fill="#b9b2a7" font-size="15">de hora y las noches solapadas se validan.</text>
+</g>
+<g transform="translate(980,122)">
+<rect width="410" height="720" rx="38" fill="#080b0c" stroke="#71604c" stroke-width="2"/><text x="28" y="49" fill="#f5f2ed" font-size="30" font-weight="700">Tendencias</text><text x="28" y="79" fill="#a9a69f" font-size="16">Datos históricos reales</text>
+<text x="28" y="133" fill="#e9d5b9" font-size="19">Agua · última semana</text>
+<rect x="22" y="152" width="366" height="180" rx="18" fill="#252a2e"/>
+<g fill="#d8b68a"><rect x="48" y="246" width="27" height="57" rx="5"/><rect x="96" y="218" width="27" height="85" rx="5"/><rect x="144" y="231" width="27" height="72" rx="5"/><rect x="192" y="192" width="27" height="111" rx="5"/><rect x="288" y="209" width="27" height="94" rx="5"/></g>
+<g fill="#aaa59c" font-size="14"><text x="54" y="323">L</text><text x="102" y="323">M</text><text x="150" y="323">X</text><text x="198" y="323">J</text><text x="246" y="323">V</text><text x="294" y="323">S</text><text x="342" y="323">D</text></g>
+<text x="28" y="380" fill="#b9b2a7" font-size="15">Días vacíos ≠ consumo cero</text>
+<text x="28" y="425" fill="#e9d5b9" font-size="19">Sueño · última semana</text>
+<rect x="22" y="443" width="366" height="190" rx="18" fill="#252a2e"/>
+<g fill="#b5a69a"><rect x="48" y="523" width="27" height="78" rx="5"/><rect x="96" y="515" width="27" height="86" rx="5"/><rect x="144" y="543" width="27" height="58" rx="5"/><rect x="192" y="491" width="27" height="110" rx="5"/><rect x="288" y="509" width="27" height="92" rx="5"/><rect x="336" y="530" width="27" height="71" rx="5"/></g>
+<g fill="#aaa59c" font-size="14"><text x="54" y="621">L</text><text x="102" y="621">M</text><text x="150" y="621">X</text><text x="198" y="621">J</text><text x="246" y="621">V</text><text x="294" y="621">S</text><text x="342" y="621">D</text></g>
+<text x="28" y="673" fill="#b9b2a7" font-size="15">Sin fases/REM sin fuente de medición.</text>
+</g></g><text x="56" y="883" fill="#b9b2a7" font-family="Arial,sans-serif" font-size="17">Dos necesidades: registro sin esfuerzo + explicaciones honestas. Los datos del ejemplo no deben ir al código de producción.</text></svg>
