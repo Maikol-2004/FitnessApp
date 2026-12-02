@@ -1,3 +1,5 @@
+> **Plan de UX nuevo · 2/12/2026:** [investigación de Fitia y mejoras por categoría](docs/18_FITIA_INSPIRED_UX_PLAN.md) · [prompt para Claude Code](docs/UX_NEXT_PROMPT.md) · [diagramas SVG nutrición/hidratación/sueño](design/ux-next/README.md). Este documento complementa la implementación actual de `fase/f1`; los encabezados de fases antiguas a continuación son contexto histórico. No volver a programar funcionalidades ya existentes.
+
 # FitnessApp
 
 ## Encargo vigente F1

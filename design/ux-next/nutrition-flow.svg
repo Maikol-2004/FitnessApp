@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#1b1d1e"/><stop offset="1" stop-color="#090b0d"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#e9d5b9"/><stop offset="1" stop-color="#c5a172"/></linearGradient></defs>
+<rect width="1440" height="920" fill="url(#bg)"/><text x="54" y="58" fill="#f5f2ed" font-family="Arial,sans-serif" font-size="32" font-weight="700">FitnessApp · Nutrición intuitiva</text><text x="54" y="90" fill="#b9b2a7" font-family="Arial,sans-serif" font-size="17">Concepto original editable en SVG · Titanio y champán · No es una captura implementada</text>
+<g font-family="Arial,sans-serif">
+<g transform="translate(52,122)">
+<rect width="410" height="720" rx="38" fill="#080b0c" stroke="#71604c" stroke-width="2"/><text x="28" y="49" fill="#f5f2ed" font-size="30" font-weight="700">Nutrición</text><text x="28" y="78" fill="#aaa59c" font-size="16">Diario · Miércoles, 2 dic.</text>
+<rect x="22" y="109" width="366" height="114" rx="19" fill="#252a2e"/><text x="42" y="139" fill="#e9d5b9" font-size="15">RESUMEN DE HOY</text><text x="42" y="181" fill="#f5f2ed" font-size="32" font-weight="700">Registrado</text><text x="42" y="207" fill="#b9b2a7" font-size="13">Nutrientes conocidos · Parciales posibles</text><circle cx="346" cy="170" r="23" fill="none" stroke="#d8b68a" stroke-width="6" stroke-dasharray="105 40"/>
+<text x="27" y="264" fill="#f5f2ed" font-size="23" font-weight="700">Tus comidas</text>
+<g fill="#252a2e">
+<rect x="22" y="284" width="366" height="83" rx="14"/><rect x="22" y="380" width="366" height="83" rx="14"/><rect x="22" y="476" width="366" height="83" rx="14"/><rect x="22" y="572" width="366" height="83" rx="14"/>
+</g>
+<g fill="#f5f2ed" font-size="21" font-weight="700"><text x="42" y="313">Desayuno</text><text x="42" y="409">Comida</text><text x="42" y="505">Merienda</text><text x="42" y="601">Cena</text></g>
+<g fill="#a9a69f" font-size="14"><text x="42" y="340">Avena · Yogur · 2 alimentos</text><text x="42" y="436">Sin alimentos registrados</text><text x="42" y="532">Sin alimentos registrados</text><text x="42" y="628">Sin alimentos registrados</text></g>
+<g fill="#d8b68a" font-size="16" font-weight="700"><text x="325" y="331">+ Añadir</text><text x="325" y="427">+ Añadir</text><text x="325" y="523">+ Añadir</text><text x="325" y="619">+ Añadir</text></g>
+<rect x="25" y="669" width="360" height="39" rx="19" fill="url(#gold)"/><text x="205" y="696" text-anchor="middle" fill="#141719" font-weight="700" font-size="17">Registrar alimento</text>
+</g>
+<g transform="translate(516,122)">
+<rect width="410" height="720" rx="38" fill="#080b0c" stroke="#71604c" stroke-width="2"/><text x="28" y="49" fill="#f5f2ed" font-size="30" font-weight="700">Añadir alimento</text><text x="28" y="78" fill="#aaa59c" font-size="16">Destino: Desayuno</text>
+<rect x="22" y="112" width="366" height="54" rx="15" fill="#252a2e"/><text x="45" y="146" fill="#d8b68a" font-size="18">⌕   Buscar alimento o marca</text>
+<g fill="#252a2e"><rect x="22" y="188" width="170" height="88" rx="17"/><rect x="211" y="188" width="177" height="88" rx="17"/><rect x="22" y="288" width="170" height="88" rx="17"/><rect x="211" y="288" width="177" height="88" rx="17"/></g>
+<g fill="#f5f2ed" font-size="19" font-weight="700"><text x="45" y="229">Escanear</text><text x="233" y="229">Recientes</text><text x="45" y="330">Mis alimentos</text><text x="233" y="330">Registro rápido</text></g>
+<g fill="#b9b2a7" font-size="14"><text x="45" y="254">Código de barras</text><text x="233" y="254">Usados antes</text><text x="45" y="355">Favoritos y recetas</text><text x="233" y="355">Datos parciales</text></g>
+<text x="27" y="422" fill="#f5f2ed" font-size="23" font-weight="700">Resultados</text>
+<rect x="22" y="442" width="366" height="94" rx="15" fill="#252a2e"/><text x="43" y="472" fill="#f5f2ed" font-size="19" font-weight="700">Yogur natural · Marca</text><text x="43" y="496" fill="#aaa59c" font-size="14">Por 100 g · Open Food Facts</text><text x="43" y="518" fill="#d8b68a" font-size="14">Revisar etiqueta y cantidad →</text>
+<rect x="22" y="549" width="366" height="95" rx="15" fill="#252a2e"/><text x="43" y="580" fill="#f5f2ed" font-size="19" font-weight="700">Avena propia</text><text x="43" y="603" fill="#aaa59c" font-size="14">Por 100 g · Guardado local</text><text x="43" y="625" fill="#d8b68a" font-size="14">Disponible sin conexión →</text>
+<text x="24" y="684" fill="#aaa59c" font-size="14">Nunca asignar macros desconocidos a cero</text>
+</g>
+<g transform="translate(980,122)">
+<rect width="410" height="720" rx="38" fill="#080b0c" stroke="#71604c" stroke-width="2"/><text x="28" y="49" fill="#f5f2ed" font-size="30" font-weight="700">Cantidad</text><text x="28" y="78" fill="#aaa59c" font-size="16">Avena · Fuente: Mis alimentos</text>
+<rect x="22" y="110" width="366" height="130" rx="19" fill="#252a2e"/><text x="45" y="147" fill="#e9d5b9" font-size="16">Cantidad seleccionada</text><text x="46" y="205" fill="#f5f2ed" font-weight="700" font-size="40">60 g</text><text x="276" y="205" fill="#d8b68a" font-size="19">−   +</text>
+<text x="28" y="282" fill="#f5f2ed" font-size="22" font-weight="700">Valores calculados</text>
+<rect x="22" y="303" width="366" height="192" rx="20" fill="#252a2e"/>
+<g fill="#aaa59c" font-size="16"><text x="43" y="342">Energía</text><text x="43" y="384">Proteína</text><text x="43" y="426">Carbohidratos</text><text x="43" y="468">Grasa</text></g>
+<g fill="#f5f2ed" font-size="20" font-weight="700" text-anchor="end"><text x="366" y="342">228 kcal</text><text x="366" y="384">8,1 g</text><text x="366" y="426">37,8 g</text><text x="366" y="468">4,2 g</text></g>
+<text x="26" y="532" fill="#b9b2a7" font-size="15">Ejemplo ficticio de cálculo proporcional.</text><text x="26" y="557" fill="#b9b2a7" font-size="15">Mostrar «Sin datos» si la fuente no informa.</text>
+<rect x="22" y="601" width="366" height="64" rx="18" fill="url(#gold)"/><text x="205" y="642" text-anchor="middle" fill="#141719" font-size="23" font-weight="700">Añadir a Desayuno</text>
+<text x="205" y="694" text-anchor="middle" fill="#aaa59c" font-size="14">Se guarda solo tras confirmar</text>
+</g></g><text x="56" y="883" fill="#b9b2a7" font-family="Arial,sans-serif" font-size="17">FLUJO: diario por comidas → elección de fuente → ración revisada → guardar · Copiar patrón de interacción, no UI de Fitia.</text></svg>

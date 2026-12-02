@@ -1,4 +1,10 @@
-# Encargo actual para Claude Code — R0, diciembre de 2026
+# ENCARGO NUEVO · 2026-12-02: UX inspirada en Fitia, sin duplicar N1–N3
+
+**Lee primero** [18_FITIA_INSPIRED_UX_PLAN.md](18_FITIA_INSPIRED_UX_PLAN.md) y [UX_NEXT_PROMPT.md](UX_NEXT_PROMPT.md). Recursos nuevos: [design/ux-next/README.md](../design/ux-next/README.md). La implementación más reciente revisada está en `fase/f1` (N1.1); preservar R0 y modificaciones locales. La instrucción anterior sobre N1–N3 que aparece debajo es un **antecedente histórico**, no una orden vigente. Trabajar desde diagnóstico U0 y mejoras U1 basadas en evidencia, sin push de código sin aprobación.
+
+---
+
+# Antecedente completado — R0, diciembre de 2026 (informe: `quality/R0_AUDIT_2026-12.md`)
 
 **Referencia normativa actual:** [17_AUDIT_AND_NEXT_STEPS_2026-12-02.md](17_AUDIT_AND_NEXT_STEPS_2026-12-02.md). Este documento reemplaza el encargo antiguo de implementar N1–N3: esos bloques ya figuran desarrollados en `fase/f1` según código e informes, incluida la corrección N1.1 en el commit `761a551`. No repetirlos, ni regenerar H0/H1/H2/G1/G2/V1/V2.
 
