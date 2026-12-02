@@ -1,3 +1,5 @@
+> **ACTUALIZACIÓN 2026-12-02 — LEER PRIMERO:** [Auditoría del código actual y plan de continuación](docs/17_AUDIT_AND_NEXT_STEPS_2026-12-02.md). Este documento nuevo se basa en `fase/f1` (N1.1), no en `main` ni en instrucciones históricas. La siguiente tarea autorizada es R0 (diagnóstico y verificaciones); las secciones «Encargo vigente» antiguas que aparecen debajo son antecedentes cronológicos, **no órdenes de repetir fases ni de rehacer módulos**. Conservar código y datos actuales. Esta actualización documental se ha subido a una rama independiente; integrar conscientemente en la rama de trabajo y no perder cambios locales.
+
 # Instrucciones para Claude Code
 
 ## Encargo vigente N — Nutrición; Entrenar se conserva
