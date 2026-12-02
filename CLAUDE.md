@@ -1,3 +1,5 @@
+> **ACTUALIZACIÓN UX 2026-12-02 (prioritaria para nuevas tareas):** Leer [docs/18_FITIA_INSPIRED_UX_PLAN.md](docs/18_FITIA_INSPIRED_UX_PLAN.md), [docs/UX_NEXT_PROMPT.md](docs/UX_NEXT_PROMPT.md) y [design/ux-next/README.md](design/ux-next/README.md). Las órdenes de «Nutrición N1–N3 aún no implementada», «empezar H0/H1/H2» o «solo F1» que aparecen abajo son históricas: el código más desarrollado está en `fase/f1` y incluye Nutrición N1.1. No regenerar funciones ya presentes, auditar antes de mejorar. Mantener repositorio, datos y ramas; no push de futuras implementaciones sin aprobación. Los SVG incorporados son **referencias originales**, no pantallas runtime.
+
 # Instrucciones para Claude Code
 
 ## Encargo vigente N — Nutrición; Entrenar se conserva
