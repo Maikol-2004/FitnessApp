@@ -1,3 +1,9 @@
+# ENCARGO NUEVO · 2026-12-02: UX inspirada en Fitia, sin duplicar N1–N3
+
+**Lee primero** [18_FITIA_INSPIRED_UX_PLAN.md](18_FITIA_INSPIRED_UX_PLAN.md) y [UX_NEXT_PROMPT.md](UX_NEXT_PROMPT.md). Recursos nuevos: [design/ux-next/README.md](../design/ux-next/README.md). La implementación más reciente revisada está en `fase/f1` (N1.1); preservar R0 y modificaciones locales. La instrucción anterior sobre N1–N3 que aparece debajo es un **antecedente histórico**, no una orden vigente. Trabajar desde diagnóstico U0 y mejoras U1 basadas en evidencia, sin push de código sin aprobación.
+
+---
+
 # Encargo vigente N — Nutrición profesional
 
 El usuario deja Entrenar como está y autoriza preparar Nutrición tomando Fitia y otras referencias como guía. Esta entrega contiene el plan, seis vistas conceptuales y criterios; todavía no implementa el módulo.
